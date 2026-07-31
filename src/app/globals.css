@@ -1,0 +1,261 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --primary: #0EA5A4;
+  --primary-hover: #0B8D8C;
+  --secondary: #14B8A6;
+  --accent: #06B6D4;
+  --background: #FFFFFF;
+  --card: #FFFFFF;
+  --border: #D9F3F1;
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  --success: #10B981;
+  --danger: #EF4444;
+}
+
+body {
+  background-color: #ffffff;
+  background-image: linear-gradient(135deg, #ffffff 0%, #f0fffd 30%, #e6faf7 70%, #dcf9ff 100%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Styles */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #D9F3F1;
+  box-shadow: 0 20px 40px -15px rgba(14, 165, 164, 0.08), 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: #0EA5A4;
+  box-shadow: 0 24px 48px -12px rgba(14, 165, 164, 0.18), 0 8px 16px rgba(15, 23, 42, 0.05);
+}
+
+.glass-navbar {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(217, 243, 241, 0.8);
+}
+
+/* Gradient Text & Highlights */
+.gradient-text {
+  background: linear-gradient(135deg, #0EA5A4 0%, #06B6D4 50%, #0284C7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-badge {
+  background: linear-gradient(135deg, rgba(14, 165, 164, 0.1) 0%, rgba(6, 182, 212, 0.15) 100%);
+  border: 1px solid rgba(14, 165, 164, 0.25);
+  color: #0EA5A4;
+}
+
+.shadow-teal-glow {
+  box-shadow: 0 10px 30px -5px rgba(14, 165, 164, 0.25);
+}
+
+.shadow-cyan-glow {
+  box-shadow: 0 10px 30px -5px rgba(6, 182, 212, 0.25);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1FBFB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B2ECE7;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0EA5A4;
+}
+
+/* Keyframe Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.animate-dash-line {
+  stroke-dasharray: 8 8;
+  animation: dash 2s linear infinite;
+}
+
+/* Blob floating gradient animation */
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, -20px) scale(1.05); }
+  66% { transform: translate(-15px, 10px) scale(0.95); }
+}
+
+.animate-blob {
+  animation: blob 12s ease-in-out infinite;
+}
+
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }
+
+/* Shimmer loading skeleton animation */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0fffd 25%, #d5f5f2 50%, #f0fffd 75%);
+  background-size: 2000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Teal Glow Button Pulse */
+@keyframes btn-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 164, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(14, 165, 164, 0); }
+}
+
+.btn-pulse {
+  animation: btn-pulse 2.5s ease-out infinite;
+}
+
+/* Hero dot-grid background overlay */
+.hero-dot-grid {
+  background-image: radial-gradient(#0EA5A420 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Section wave dividers */
+.section-wave-bottom {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+/* Focus ring override */
+*:focus-visible {
+  outline: 2px solid #0EA5A4;
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* Premium Card Border Gradient Effect */
+.card-border-gradient {
+  position: relative;
+  border-radius: 1.5rem;
+}
+
+.card-border-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #0EA5A4, #06B6D4, #14B8A6);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Leaflet Overrides for white/teal theme */
+.leaflet-container {
+  font-family: inherit;
+  border-radius: 1.5rem;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem !important;
+  box-shadow: 0 20px 25px -5px rgba(14, 165, 164, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid #D9F3F1;
+}
+
+.leaflet-popup-tip {
+  background: white !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #D9F3F1 !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(14, 165, 164, 0.1) !important;
+}
+
+.leaflet-control-zoom a {
+  color: #0EA5A4 !important;
+  font-weight: bold !important;
+}
+
+/* Smooth section scroll offset for sticky nav */
+html {
+  scroll-padding-top: 80px;
+}
+
+/* Gradient border input focus style */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+}
+
+/* Responsive table cell overflow */
+td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
